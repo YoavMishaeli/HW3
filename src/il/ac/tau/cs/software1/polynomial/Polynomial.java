@@ -54,7 +54,23 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if (n >= this.coefficients.length){
+			if (c == 0.0){
+				return;
+			}
+			double[] newCoeffs = new double[n + 1];
+			for ( int i =0; i < this.coefficients.length; i++){
+				newCoeffs[i] = this.coefficients[i];
+			}
+			newCoeffs[n] = c;
+			this.coefficients = newCoeffs;
+			return;
+		}
+
+		this.coefficients[n] = c;
+		if ( n > 0 && n == this.coefficients.length - 1 && c == 0.0){
+			this.coefficients = copyPoly(this.coefficients);
+		}
 	}
 
 	/*
