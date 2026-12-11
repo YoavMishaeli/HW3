@@ -107,8 +107,12 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double result = 0.0;
+		for (int i = this.coefficients.length - 1; i >= 0; i--){
+			result = result * x + this.coefficients[i];
+		}
+
+		return result;
 	}
 
 	/*
@@ -119,8 +123,14 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		if (this.coefficients.length == 1){
+			return new Polynomial(); // edge case for const
+		}
+		double[] derivCoeff = new double[this.coefficients.length - 1];
+		for (int i = 1; i< this.coefficients.length; i++){
+			derivCoeff[i-1] = i * this.coefficients[i];
+		}
+		return new Polynomial(derivCoeff);
 	}
 
 	/*
