@@ -139,8 +139,12 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
-		return false;
+		Polynomial firstDeriv = this.getFirstDerivation();
+		if (firstDeriv.computePolynomial(x) != 0.0){
+			return false;
+		}
+		Polynomial secondDeriv = firstDeriv.getFirstDerivation();
+		return secondDeriv.computePolynomial(x) != 0.0;
 	}
 
 	private static double[] copyPoly(double[] originalPoly){
